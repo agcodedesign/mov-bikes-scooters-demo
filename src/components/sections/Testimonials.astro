@@ -1,15 +1,15 @@
 ---
 const reviews = [
- {name:'Mariana R.',product:'V8 Pro S',text:'Eu queria uma bicicleta para sair mais de casa. A V8 entrou na minha rotina e hoje até a volta pela orla virou parte do dia.'},
- {name:'Rafael C.',product:'San Yang N7',text:'O que mais gostei foi poder olhar cada detalhe antes de conversar com a equipe. A N7 tinha o formato que eu procurava para os trajetos curtos.'},
- {name:'Camila S.',product:'V8 Pro S',text:'Ter uma bateria que eu consigo retirar para carregar fez diferença na escolha. Era uma das primeiras coisas que eu precisava entender.'},
- {name:'André M.',product:'San Yang N7',text:'Eu tinha dúvidas entre bicicleta e scooter. Conversar sobre o meu percurso ajudou a entender qual proposta combinava mais comigo.'},
- {name:'Juliana P.',product:'V8 Pro S',text:'As fotos me chamaram a atenção, mas fui olhar os pneus, o banco e a posição do guidão. Gostei de conseguir ver o conjunto de perto.'},
+ {product:'V8 Pro S · Energia',title:'Duas baterias removíveis.',text:'A configuração anunciada reúne duas baterias de lítio de 48 V e 15 Ah. Autonomia e componentes devem ser confirmados para a unidade disponível.'},
+ {product:'San Yang N7 · Motor',title:'1.000 W para a rotina.',text:'A ficha consultada anuncia velocidade de até 32 km/h e autonomia de até 50 km por carga. Os resultados dependem do percurso e do uso.'},
+ {product:'V8 Pro S · Conjunto',title:'Suspensão dianteira e traseira.',text:'Pneus 20 × 4,0 e freios hidráulicos a disco completam a configuração pesquisada. Consulte a equipe para confirmar os componentes da unidade.'},
+ {product:'San Yang N7 · Bateria',title:'Removível e recarregável.',text:'Uma listagem descreve bateria de lítio ferro fosfato. Capacidade e acessórios podem variar; confirme os dados da versão anunciada.'},
+ {product:'Muvi-E · Atendimento',title:'Condições claras antes de decidir.',text:'Confira preço, garantia, disponibilidade e opções de pagamento diretamente com a equipe antes de escolher o modelo.'},
 ];
 ---
 <section class="testimonials container" aria-labelledby="testimonials-title">
- <div class="reviews-heading"><div><p class="eyebrow">Experiências com a MOV</p><h2 id="testimonials-title">Cada caminho tem uma história.</h2></div><button class="review-pause" type="button" aria-pressed="false">Pausar movimento <span aria-hidden="true">Ⅱ</span></button></div>
- <div class="reviews-window" tabindex="0" role="region" aria-label="Depoimentos, role horizontalmente para ver mais"><div class="reviews-track">{[...reviews,...reviews].map((review,index)=><figure class="review-card" aria-hidden={index>=reviews.length?'true':undefined}><div class="review-top"><span class="quote-mark" aria-hidden="true">“</span><span class="review-product">{review.product}</span></div><blockquote><p>{review.text}</p></blockquote><figcaption><span class="avatar" aria-hidden="true">{review.name.charAt(0)}</span><span><strong>{review.name}</strong><span class="review-location">Mobilidade no dia a dia</span></span></figcaption></figure>)}</div></div>
+ <div class="reviews-heading"><div><p class="eyebrow">O que observar nos modelos</p><h2 id="testimonials-title">Detalhes que ajudam a comparar.</h2></div><button class="review-pause" type="button" aria-pressed="false">Pausar movimento <span aria-hidden="true">Ⅱ</span></button></div>
+ <div class="reviews-window" tabindex="0" role="region" aria-label="Destaques dos modelos, role horizontalmente para ver mais"><div class="reviews-track">{[...reviews,...reviews].map((review,index)=><article class="review-card" aria-hidden={index>=reviews.length?'true':undefined}><div class="review-top"><span class="quote-mark" aria-hidden="true">↗</span><span class="review-product">{review.product}</span></div><h3 class="highlight-title">{review.title}</h3><p class="highlight-copy">{review.text}</p><p class="review-location">Informações anunciadas; confirme a configuração com a Muvi-E.</p></article>)}</div></div>
 </section>
 <script>
 const pause=document.querySelector<HTMLButtonElement>('.review-pause');
@@ -28,11 +28,9 @@ h2 { margin-top:16px; font-size:clamp(1.75rem,2.8vw,2.5rem); line-height:1.25; }
 .review-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
 .quote-mark { font-size:3.5rem; line-height:.8; font-weight:800; color:#ffa300; }
 .review-product { font-size:.75rem; color:#59675e; }
-blockquote p { font-size:1rem; line-height:1.65; color:#354239; }
-figcaption { display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:28px; }
-.avatar { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#e7e7e7; font-size:.875rem; font-weight:700; }
-figcaption strong { display:block; font-size:.875rem; font-weight:650; }
-.review-location { display:block; margin-top:3px; font-size:.75rem; color:#59675e; }
+.highlight-title { margin:20px 0 10px; font-size:1.5rem; line-height:1.15; letter-spacing:-.025em; }
+.highlight-copy { color:#354239; font-size:.9375rem; line-height:1.6; }
+.review-location { display:block; margin-top:auto; padding-top:24px; font-size:.75rem; line-height:1.45; color:#59675e; }
 .reviews-window:hover .reviews-track,.reviews-window:focus-within .reviews-track,.is-paused .reviews-track { animation-play-state:paused; }
 @keyframes reviews-drift { to { transform:translateX(calc(-50% - 12px)); } }
 @media(max-width:600px) { .testimonials { padding-block:48px; } .reviews-heading { align-items:start; flex-direction:column; gap:20px; } .review-card { width:290px; min-height:340px; padding:24px; } .reviews-track { gap:20px; animation-duration:75s; } .reviews-window { margin-top:24px; } @keyframes reviews-drift { to { transform:translateX(calc(-50% - 10px)); } } }

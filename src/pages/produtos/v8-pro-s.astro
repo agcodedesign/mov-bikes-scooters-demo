@@ -10,7 +10,7 @@ import { productParts, productSpecs, productSource, comparisonSource, partLabels
 import { v8Offer } from '../../data/v8-offer';
 import { site } from '../../config/site';
 ---
-<BaseLayout title="V8 Pro S | Explore cada detalhe — MOV" description="Conheça a V8 Pro S em uma experiência visual interativa. Explore baterias, suspensão, freios, farol e acabamento, com fotografias e especificações pesquisadas." homeMotion={false}>
+<BaseLayout title="V8 Pro S | Explore cada detalhe — Muvi-E" description="Conheça a V8 Pro S em uma experiência visual interativa. Explore baterias, suspensão, freios, farol e acabamento, com fotografias e especificações pesquisadas." homeMotion={false}>
   <Header />
   <main id="conteudo" tabindex="-1" class="product-page">
     <div class="product-breadcrumb container"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/catalogo/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">V8 Pro S</span></div>
@@ -27,7 +27,7 @@ import { site } from '../../config/site';
       </div>
       <div class="product-copy">
         <article class="product-intro product-step" data-scene-step="overview"><div class="story-card">
-          <p class="eyebrow">Bicicleta elétrica · MOV</p>
+          <p class="eyebrow">Bicicleta elétrica · Muvi-E</p>
           <h1 id="product-title">V8 <span>Pro S.</span></h1>
           <h2>A cidade ganha<br />outra perspectiva.</h2>
           <p class="intro-description">Presença de scrambler, pneus largos e energia para descobrir novos caminhos. Role e conheça cada detalhe de perto.</p>
@@ -37,10 +37,10 @@ import { site } from '../../config/site';
             <p class="purchase-discount"><span>Pix ou dinheiro</span><strong>{v8Offer.discountPercent}% de desconto à vista</strong></p>
           </div>
           <dl class="product-highlights"><div><dt>Motor</dt><dd>1.000<span> W</span></dd></div><div><dt>Baterias</dt><dd>2 × 15<span> Ah</span></dd></div><div><dt>Pneus</dt><dd>20 × 4,0</dd></div></dl>
-          <p class="configuration-note">Configuração pesquisada. Confirme os detalhes da unidade com a MOV.</p>
+          <p class="configuration-note">Configuração pesquisada. Confirme os detalhes da unidade com a Muvi-E.</p>
           <div class="product-actions">
             <Button href="#tour-battery">Explorar os detalhes <span aria-hidden="true">↓</span></Button>
-            <Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'} variant="text">Falar com a MOV <span aria-hidden="true">↗</span></Button>
+            <Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'} variant="text">Falar com a Muvi-E <span aria-hidden="true">↗</span></Button>
             {site.whatsapp && <Button href={site.whatsapp + '?text=' + encodeURIComponent(v8Offer.message)}>Comprar pelo WhatsApp <span aria-hidden="true">↗</span></Button>}
           </div>
         </div></article>
@@ -54,21 +54,21 @@ import { site } from '../../config/site';
         <article class="product-step product-outro" data-scene-step="complete"><div class="story-card"><p class="eyebrow">O conjunto completo</p><h2>V8 Pro S.<br />Presença em cada caminho.</h2><p class="part-description">Do farol ao banco, cada detalhe compõe uma bicicleta feita para dar outra perspectiva aos seus trajetos pela cidade.</p></div></article>
       </div>
     <section class="product-photos" id="fotos" aria-labelledby="photos-title">
-      <div class="container"><p class="eyebrow">O produto, pelas lentes</p><h2 id="photos-title">A forma encontra<br />o detalhe.</h2><p class="section-description">As fotografias fornecidas pela MOV revelam o acabamento, os componentes e os ângulos que orientaram a experiência.</p>
+      <div class="container"><p class="eyebrow">O produto, pelas lentes</p><h2 id="photos-title">A forma encontra<br />o detalhe.</h2><p class="section-description">As fotografias fornecidas pela Muvi-E revelam o acabamento, os componentes e os ângulos que orientaram a experiência.</p>
         <div class="photo-grid"><figure><ResponsiveImage src="/images/products/mov-v8-pro-s-frontal" widths={[640,960,1280,1920]} width={2049} height={1713} alt="Farol circular com grade, suspensão e pneu dianteiro da V8" sizes="(max-width: 767px) 90vw, 50vw" /><figcaption>Farol, garfo e presença.</figcaption></figure><div><figure><ResponsiveImage src="/images/products/mov-bicicleta-detalhe-traseiro" widths={[640,960,1280]} width={1376} height={768} alt="Amortecedor traseiro, freio a disco, corrente e bateria da V8" sizes="(max-width: 767px) 90vw, 45vw" /><figcaption>O conjunto, visto por perto.</figcaption></figure><figure><ResponsiveImage src="/images/products/mov-bicicleta-vista-superior" widths={[640,960,1280]} width={1376} height={768} alt="Vista superior do banco preto, guidão e painel da V8" sizes="(max-width: 767px) 90vw, 45vw" /><figcaption>Acabamento por outro ângulo.</figcaption></figure></div></div>
       </div>
     </section>
     </section>
     <PurchaseBenefits
       payment={{ title: `Parcele em até ${v8Offer.installments}x`, description: `No cartão ou com ${v8Offer.discountPercent}% de desconto à vista no Pix ou dinheiro.` }}
-      warranty={{ title: 'Garantia', description: 'Confirme a cobertura e o prazo com a MOV.' }}
+      warranty={{ title: 'Garantia', description: 'Confirme a cobertura e o prazo com a Muvi-E.' }}
     />
-    <section class="product-specs container" id="especificacoes" aria-labelledby="specs-title"><div><p class="eyebrow">Conheça o conjunto</p><h2 id="specs-title">Os detalhes<br />também contam.</h2><p>Uma referência para conhecer a configuração V8 Pro S descrita nas fontes consultadas. Itens podem variar entre versões e fornecedores.</p></div><div><table><caption class="sr-only">Ficha da configuração pesquisada da V8 Pro S</caption><tbody>{productSpecs.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table><p class="specs-source">Fontes: <a href={productSource} target="_blank" rel="noopener noreferrer">OUXI.BR ↗</a> e <a href={comparisonSource} target="_blank" rel="noopener noreferrer">Gotrix ↗</a>. Consultadas em 16/11/2026. Valores anunciados, sujeitos à configuração e às condições de uso. As fontes divergem em autonomia e proteção contra água; esses itens precisam de confirmação da MOV.</p></div></section>
+    <section class="product-specs container" id="especificacoes" aria-labelledby="specs-title"><div><p class="eyebrow">Conheça o conjunto</p><h2 id="specs-title">Os detalhes<br />também contam.</h2><p>Uma referência para conhecer a configuração V8 Pro S descrita nas fontes consultadas. Itens podem variar entre versões e fornecedores.</p></div><div><table><caption class="sr-only">Ficha da configuração pesquisada da V8 Pro S</caption><tbody>{productSpecs.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table><p class="specs-source">Fontes: <a href={productSource} target="_blank" rel="noopener noreferrer">OUXI.BR ↗</a> e <a href={comparisonSource} target="_blank" rel="noopener noreferrer">Gotrix ↗</a>. Consultadas em 16/11/2026. Valores anunciados, sujeitos à configuração e às condições de uso. As fontes divergem em autonomia e proteção contra água; esses itens precisam de confirmação da Muvi-E.</p></div></section>
     <section class="product-faq container" aria-labelledby="faq-title"><h2 id="faq-title">Antes do próximo caminho.</h2><div>
-      <details><summary>Qual é a autonomia da V8 Pro S?</summary><p>A OUXI.BR anuncia 100–120 km no modo elétrico e até 150 km no assistido. A Gotrix informa até 100 km. Esses números variam com a configuração, carga, terreno e modo de condução; confirme a versão disponível com a MOV.</p></details>
-      <details><summary>Como explorar os detalhes?</summary><p>Role para acompanhar os close-ups ou selecione uma etapa na navegação. Ao final, o filme revela a bicicleta inteira.</p></details><details><summary>Como ver as fotografias ampliadas?</summary><p>Selecione uma fotografia para ampliá-la e observar o acabamento de perto.</p></details><details><summary>Como consultar condições e disponibilidade?</summary><p>Fale com a equipe MOV para confirmar a unidade, seus componentes e as condições de compra. A vitrine não realiza checkout nem reserva automática.</p></details>
+      <details><summary>Qual é a autonomia da V8 Pro S?</summary><p>A OUXI.BR anuncia 100–120 km no modo elétrico e até 150 km no assistido. A Gotrix informa até 100 km. Esses números variam com a configuração, carga, terreno e modo de condução; confirme a versão disponível com a Muvi-E.</p></details>
+      <details><summary>Como explorar os detalhes?</summary><p>Role para acompanhar os close-ups ou selecione uma etapa na navegação. Ao final, o filme revela a bicicleta inteira.</p></details><details><summary>Como ver as fotografias ampliadas?</summary><p>Selecione uma fotografia para ampliá-la e observar o acabamento de perto.</p></details><details><summary>Como consultar condições e disponibilidade?</summary><p>Fale com a equipe Muvi-E para confirmar a unidade, seus componentes e as condições de compra. A vitrine não realiza checkout nem reserva automática.</p></details>
     </div></section>
-    <section class="product-final" aria-labelledby="product-final-title"><picture class="product-final-media" aria-hidden="true"><source media="(max-width: 600px)" srcset="/images/hero/mov-ciclista-orla-mobile-v1-768.webp" /><img src="/images/hero/mov-ciclista-orla-ultrawide-v1-1920.webp" srcset="/images/hero/mov-ciclista-orla-ultrawide-v1-1280.webp 1280w, /images/hero/mov-ciclista-orla-ultrawide-v1-1920.webp 1920w, /images/hero/mov-ciclista-orla-ultrawide-v1-2089.webp 2089w" sizes="100vw" width="2089" height="753" alt="" loading="lazy" decoding="async" /></picture><div class="container"><p class="eyebrow">Seu próximo caminho</p><h2 id="product-final-title">Conhecer é o começo.<br />O próximo passo é seu.</h2><p>Converse com a MOV sobre a V8 Pro S e encontre uma opção que faça sentido para a sua rotina.</p><Button href="#comprar">Ver preço e pagamento <span aria-hidden="true">↗</span></Button><a class="back-link" href="/catalogo/">Voltar ao catálogo →</a></div></section>
+    <section class="product-final" aria-labelledby="product-final-title"><picture class="product-final-media" aria-hidden="true"><source media="(max-width: 600px)" srcset="/images/hero/muvie-ebike-palhoca-mobile-768.webp" /><img src="/images/hero/muvie-ebike-palhoca-1920.webp" srcset="/images/hero/muvie-ebike-palhoca-1280.webp 1280w, /images/hero/muvie-ebike-palhoca-1920.webp 1920w" sizes="100vw" width="1920" height="820" alt="" loading="lazy" decoding="async" /></picture><div class="container"><p class="eyebrow">Seu próximo caminho</p><h2 id="product-final-title">Conhecer é o começo.<br />O próximo passo é seu.</h2><p>Converse com a Muvi-E sobre a V8 Pro S e encontre uma opção que faça sentido para a sua rotina.</p><Button href="#comprar">Ver preço e pagamento <span aria-hidden="true">↗</span></Button><a class="back-link" href="/catalogo/">Voltar ao catálogo →</a></div></section>
   </main>
   <dialog class="photo-lightbox" aria-label="Fotografia ampliada"><button type="button" aria-label="Fechar fotografia">Fechar ×</button><img alt="" /></dialog><Footer /><Dialogs />
 </BaseLayout>

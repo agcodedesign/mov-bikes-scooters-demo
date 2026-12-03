@@ -6,31 +6,32 @@ const homeHref = (hash: string) => Astro.url.pathname === '/' ? hash : `/${hash}
 ---
 <dialog id="contato-dialog" aria-labelledby="contact-title">
   <button class="dialog-close" type="button" data-close aria-label="Fechar atendimento">×</button>
-  <p class="eyebrow">Fale com a MOV</p><h2 id="contact-title">Vamos encontrar seu próximo caminho.</h2>
+  <p class="eyebrow">Fale com a Muvi-E</p><h2 id="contact-title">Vamos encontrar seu próximo caminho.</h2>
   <p>Converse sobre os modelos, tire suas dúvidas e encontre uma opção que combine com sua rotina.</p>
-  {site.whatsapp ? <Button href={site.whatsapp}>Conversar pelo WhatsApp ↗</Button> : <p class="notice">O canal de atendimento da MOV ainda não foi informado. Explore os modelos enquanto isso.</p>}
+  <a class="button button--primary" href={site.instagram} target="_blank" rel="noopener noreferrer">Conversar com a Muvi-E no Instagram ↗</a>
   <a class="dialog-link" href={homeHref('#catalogo')} data-close-link>Explorar modelos →</a>
 </dialog>
 <dialog id="redes-dialog" aria-labelledby="social-title">
   <button class="dialog-close" type="button" data-close aria-label="Fechar informações do Instagram">×</button>
-  <h2 id="social-title">Acompanhe a MOV.</h2><p>O perfil oficial do Instagram ainda não foi informado. Confira as novidades da marca por aqui.</p>
+  <h2 id="social-title">Acompanhe a Muvi-E.</h2><p>Veja novidades da loja e fale com a equipe pelo perfil oficial.</p>
+  <a class="dialog-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a>
   <a class="dialog-link" href={homeHref('#novidades')} data-close-link>Ver novidades →</a>
 </dialog>
 <dialog id="privacidade-dialog" aria-labelledby="privacy-title">
   <button class="dialog-close" type="button" data-close aria-label="Fechar informações de privacidade">×</button>
   <h2 id="privacy-title">Privacidade</h2>
   <p>Esta vitrine não usa cookies de publicidade nem rastreadores.</p>
-  <p>{site.newsletterEndpoint ? 'Ao solicitar a inscrição, seu e-mail é enviado ao serviço de novidades da MOV.' : 'A inscrição por e-mail ainda não está ativa nesta prévia. O e-mail digitado não é enviado nem armazenado.'}</p>
+  <p>{site.newsletterEndpoint ? 'Ao solicitar a inscrição, seu e-mail é enviado ao serviço de novidades da Muvi-E.' : 'A inscrição por e-mail ainda não está ativa nesta prévia. O e-mail digitado não é enviado nem armazenado.'}</p>
   <p>Antes da ativação das inscrições, esta área será atualizada com as informações sobre o uso e a exclusão dos dados.</p>
 </dialog>
 <dialog id="modelo-dialog" class="model-dialog" aria-labelledby="model-title">
   <button class="dialog-close" type="button" data-close aria-label="Fechar modelo V8 Pro S">×</button>
   <div class="model-gallery"><ResponsiveImage src="/images/products/mov-v8-pro-s-frontal" widths={[640, 960, 1280]} width={2049} height={1713} alt="Vista frontal da V8 Pro S" sizes="(max-width: 600px) 80vw, 400px" /></div>
-  <div class="model-content"><p class="eyebrow">Bicicleta elétrica • Destaque</p><h2 id="model-title">V8 Pro S</h2><p>Conheça o modelo em destaque na vitrine MOV. Fale com a equipe para consultar detalhes, disponibilidade e condições.</p><Button href={site.whatsapp ? `${site.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de conhecer a V8 Pro S da vitrine MOV.')}` : undefined} dialog={site.whatsapp ? undefined : 'contato'}>Tenho interesse na V8 Pro S</Button></div>
+  <div class="model-content"><p class="eyebrow">Bicicleta elétrica • Destaque</p><h2 id="model-title">V8 Pro S</h2><p>Conheça a V8 Pro S e fale com a equipe para consultar detalhes, disponibilidade e condições.</p><a class="button button--primary" href={site.instagram} target="_blank" rel="noopener noreferrer">Tenho interesse na V8 Pro S</a></div>
 </dialog>
 <dialog id="modelos-dialog" aria-labelledby="models-title">
-  <button class="dialog-close" type="button" data-close aria-label="Fechar modelos MOV">×</button>
-  <p class="eyebrow">A vitrine MOV</p><h2 id="models-title">Qual é o seu caminho?</h2>
+  <button class="dialog-close" type="button" data-close aria-label="Fechar modelos Muvi-E">×</button>
+  <p class="eyebrow">A vitrine Muvi-E</p><h2 id="models-title">Qual é o seu caminho?</h2>
   <p>Explore a bicicleta em destaque e as scooters apresentadas nesta vitrine.</p>
   <div class="category-actions"><Button href="/produtos/v8-pro-s/">Conhecer a V8 Pro S</Button><a class="dialog-link" href={homeHref('#scooters')} data-close-link>Explorar scooters →</a></div>
 </dialog>

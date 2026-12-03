@@ -2,75 +2,118 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import { n7Offer } from '../data/sy-n7';
-import { v8Offer } from '../data/v8-offer';
-import Dialogs from '../components/layout/Dialogs.astro';
-const products=[
- {id:'v8',name:'V8 Pro S',type:'Bicicleta elétrica',category:'bicicleta',image:'/images/products/mov-v8-pro-s-frontal-1280.webp',alt:'Farol circular e roda dianteira da bicicleta elétrica V8 Pro S',href:'/produtos/v8-pro-s/',description:'Bicicleta elétrica com pneus 20 × 4,0, duas baterias removíveis e motor de 1.000 W.'},
- {id:'n7',name:'SY N7',type:'Scooter elétrica',category:'scooter',image:'/images/products/n7/geral.webp',alt:'Scooter elétrica SY N7 em vista de três quartos',href:'/produtos/n7-sy/',description:'Scooter elétrica com motor de 1.000 W, bateria removível e painel digital.'}
-];
+import { site } from '../config/site';
 ---
-<BaseLayout title="Catálogo | MOV Bikes & Scooters" description="Conheça bicicletas e scooters elétricas MOV e encontre o modelo para a sua rotina." homeMotion={false}>
-<Header/><main id="conteudo" class="catalog-page"><section class="catalog-hero"><div class="catalog-wrap"><p class="eyebrow">Bikes & scooters elétricas</p><h1>Bicicletas e scooters elétricas.</h1><p class="lead">Conheça a V8 Pro S e a San Yang N7. Veja as fotos e as especificações de cada modelo.</p><a class="scroll-link" href="#modelos">Ver modelos <span aria-hidden="true">↓</span></a><img class="hero-mark" src="/images/brand/mov-logo-simbolo.webp" width="871" height="283" alt="" aria-hidden="true" decoding="async" /></div></section><section class="catalog-list" id="modelos" aria-labelledby="models-title"><div class="catalog-wrap"><div class="section-head"><div><p class="eyebrow">A vitrine MOV</p><h2 id="models-title">Modelos para conhecer.</h2></div><p>Veja as fotos, explore os detalhes e fale com a equipe para confirmar a configuração disponível.</p></div><div class="filters" role="group" aria-label="Filtrar modelos por categoria">{[['todos','Todos'],['bicicleta','Bicicletas'],['scooter','Scooters']].map(([value,label],i)=><button type="button" data-filter={value} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div><p class="result-count" role="status" aria-live="polite">2 modelos</p><div class="catalog-grid">{products.map((product,index)=><article class="product-card" data-category={product.category} style={`--card-index:${index}`}><a class="card-image" href={product.href} aria-label={`Conhecer ${product.name}`}><img src={product.image} alt={product.alt} loading={index===0?'eager':'lazy'} /><span class="image-arrow" aria-hidden="true">↗</span></a><div class="card-copy"><p class="product-type">{product.type}</p><h3>{product.name}</h3><p>{product.description}</p><a class="card-link" href={product.href + '#comprar'}>{product.id === 'v8' ? v8Offer.price + ' | Ver oferta' : n7Offer.price + ' | Ver oferta'} <span aria-hidden="true">→</span></a></div></article>)}</div><p class="empty-state" hidden>Nenhum modelo nesta categoria. <button type="button" data-filter="todos">Ver todos os modelos</button></p></div></section></main><Footer/><Dialogs/>
+<BaseLayout title="Bicicletas e scooters elétricas | Muvi-E" description="Conheça bicicletas e scooters elétricas apresentadas pela Muvi-E em Palhoça. Compare os modelos e consulte disponibilidade e condições.">
+  <Header />
+  <main id="conteudo" tabindex="-1" class="catalog-page">
+    <section class="catalog-hero" aria-labelledby="catalog-title">
+      <img src="/images/hero/muvie-scooter-palhoca-1920.webp" width="1920" height="820" alt="" fetchpriority="high" />
+      <div class="catalog-shade"></div>
+      <div class="container catalog-copy" data-reveal><p class="eyebrow">MOBILIDADE ELÉTRICA • PALHOÇA, SC</p><h1 id="catalog-title">Modelos para conhecer de perto.</h1><p>Compare bicicletas e scooters elétricas apresentadas pela Muvi-E. Consulte a equipe sobre características, disponibilidade e condições atuais para cada unidade.</p><a class="button button--primary" href="#modelos">Ver modelos <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="container category-list" id="categorias" aria-labelledby="categories-title">
+      <div class="catalog-heading" data-reveal><div><p class="eyebrow">Conheça a Muvi-E</p><h2 id="categories-title">Bicicletas e scooters elétricas.</h2></div><p>Explore a ficha de cada modelo e converse com a Muvi-E para confirmar a configuração disponível, as opções de pagamento e as condições atuais.</p></div>
+      <div class="catalog-filters" role="group" aria-label="Filtrar modelos"><button type="button" data-filter="all" aria-pressed="true">Todos os modelos</button><button type="button" data-filter="bike" aria-pressed="false">Bicicletas</button><button type="button" data-filter="scooter" aria-pressed="false">Scooters</button></div>
+      <p class="filter-status" aria-live="polite"></p>
+      <div class="model-grid" id="modelos" aria-label="Modelos em destaque">
+        <article class="model-card" data-reveal data-filterable data-category="bike">
+          <a class="model-image" href="/produtos/v8-pro-s/" aria-label="Ver detalhes da V8 Pro S"><img src="/images/products/mov-v8-pro-s-frontal-1280.webp" width="2049" height="1713" alt="Vista frontal da bicicleta elétrica V8 Pro S" loading="lazy" decoding="async" /><span class="model-index">01 / BICICLETA ELÉTRICA</span><span class="model-arrow" aria-hidden="true">↗</span></a>
+          <div class="model-copy"><div><p class="eyebrow">V8 PRO S · DUAS BATERIAS</p><h3>V8 Pro S</h3><p>Uma scrambler elétrica de pneus largos, suspensão dianteira e traseira e duas baterias removíveis na configuração anunciada.</p></div><div class="model-buy"><strong>R$ 9.200,00</strong><span>ou 10% de desconto no Pix ou dinheiro</span><a class="button button--primary" href="/produtos/v8-pro-s/">Conhecer a V8 Pro S <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+        <article class="model-card" data-reveal data-filterable data-category="scooter">
+          <a class="model-image" href="/produtos/n7-sy/" aria-label="Ver detalhes da scooter San Yang N7"><img src="/images/products/n7/geral-1280.webp" width="2000" height="1116" alt="Scooter elétrica San Yang N7 vista de perfil" loading="lazy" decoding="async" /><span class="model-index">02 / SCOOTER ELÉTRICA</span><span class="model-arrow" aria-hidden="true">↗</span></a>
+          <div class="model-copy"><div><p class="eyebrow">SAN YANG · N7</p><h3>N7</h3><p>Scooter elétrica de 1.000 W, com bateria removível, partida por chave e controle remoto na configuração anunciada.</p></div><div class="model-buy"><strong>R$ 7.900,00</strong><span>Consulte as formas de pagamento disponíveis</span><a class="button button--primary" href="/produtos/n7-sy/">Conhecer a N7 <span aria-hidden="true">↗</span></a></div></div>
+        </article>
+      </div>
+  <div class="catalog-grid">
+        <article id="scooters" class="catalog-card" data-reveal data-filterable data-category="scooter"><a class="catalog-photo" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Muvi-E sobre scooters elétricas"><img src="/images/hero/muvie-scooter-noite-1280.webp" width="1280" height="548" alt="Scooter elétrica em um deslocamento urbano ao entardecer" loading="lazy" decoding="async" /><span class="photo-arrow" aria-hidden="true">↗</span></a><div class="catalog-details"><p class="eyebrow">VITRINE MUVI-E</p><h3>Mais opções de scooters</h3><p>Converse com a equipe para conhecer outros modelos apresentados pela Muvi-E e comparar as fichas, configurações e condições de cada opção.</p><a class="catalog-link" href={site.instagram} target="_blank" rel="noopener noreferrer">Consultar modelos <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+      <p class="catalog-note">Envie uma mensagem pelo Instagram para confirmar catálogo, disponibilidade, ficha técnica e condições de compra atualizadas.</p>
+    </section>
+    <section class="catalog-cta" aria-labelledby="catalog-cta-title"><div class="container" data-reveal><p class="eyebrow">ATENDIMENTO MUVI-E</p><h2 id="catalog-cta-title">Quer comparar dois modelos?</h2><p>Conte como é o seu trajeto. A equipe pode ajudar você a localizar as informações de cada opção e responder às suas dúvidas.</p><a class="button button--primary" href={site.instagram} target="_blank" rel="noopener noreferrer">Conversar pelo Instagram <span class="cta-arrow" aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <Footer />
 </BaseLayout>
 <script>
-const buttons=[...document.querySelectorAll<HTMLButtonElement>('.filters [data-filter]')];const cards=[...document.querySelectorAll<HTMLElement>('.product-card')];const count=document.querySelector<HTMLElement>('.result-count')!;const empty=document.querySelector<HTMLElement>('.empty-state')!;
-buttons.forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.filter!;buttons.filter(x=>x.hasAttribute('aria-pressed')).forEach(x=>x.setAttribute('aria-pressed',String(x===button)));let shown=0;cards.forEach(card=>{const visible=value==='todos'||card.dataset.category===value;card.hidden=!visible;if(visible)shown++});count.textContent=`${shown} ${shown===1?'modelo':'modelos'}`;empty.hidden=shown>0;}));
-const category=new URLSearchParams(location.search).get('categoria');
-if(category==='bicicleta'||category==='scooter')buttons.find(button=>button.dataset.filter===category)?.click();
 </script>
 <style>
-.catalog-page{background:#101715;color:#f7f7f4}.catalog-wrap{width:min(1320px,calc(100% - 48px));margin-inline:auto}.catalog-hero{min-height:min(76svh,760px);display:flex;align-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 55%,#35443d 0%,#17211c 45%,#101715 76%)}.catalog-hero .catalog-wrap{position:relative;padding-block:100px}.eyebrow{color:#ffa300;font-size:.75rem;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;font-weight:700}.catalog-hero h1{font-size:clamp(3.25rem,8vw,7.5rem);line-height:.98;letter-spacing:-.055em;max-width:850px;text-wrap:balance;margin-block:20px}.lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.6;color:#c6d0ca;max-width:55ch}.scroll-link{display:inline-flex;gap:18px;align-items:center;margin-top:28px;padding:13px 20px;background:#ffa300;color:#101715;border-radius:99px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}.scroll-link:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ffa30040}.hero-mark{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:clamp(9rem,33vw,34rem);font-weight:800;letter-spacing:-.1em;color:#ffffff07;pointer-events:none}.catalog-list{padding-block:clamp(64px,9vw,120px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:40px}.section-head h2{font-size:clamp(2.5rem,5vw,5rem);letter-spacing:-.04em;line-height:1.06;margin-top:12px}.section-head>p{max-width:42ch;color:#b9c4bd;line-height:1.6}.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}.filters button{min-height:44px;padding:10px 20px;border:1px solid #65716b;border-radius:99px;background:transparent;color:#e7e7e7;font:inherit;cursor:pointer;transition:background .18s,color .18s,border-color .18s}.filters button:hover{border-color:#ffa300}.filters button[aria-pressed=true]{background:#ffa300;border-color:#ffa300;color:#101715;font-weight:700}.result-count{min-height:24px;color:#aebbb3;font-size:.875rem;margin-top:20px}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:14px}.product-card{min-width:0;border:1px solid #ffffff1c;border-radius:24px;overflow:hidden;background:#18211d;animation:card-in .55s both;animation-delay:calc(var(--card-index)*90ms);transition:transform .25s,border-color .25s,box-shadow .25s}.product-card:hover{transform:translateY(-5px);border-color:#ffa30070;box-shadow:0 24px 60px #0004}.card-image{display:block;position:relative;overflow:hidden;background:#202a25;aspect-ratio:1.65}.card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.product-card:hover img,.card-image:focus-visible img{transform:scale(1.035)}.image-arrow{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#101715cc;color:#ffa300;font-size:1.2rem;backdrop-filter:blur(12px)}.card-copy{padding:clamp(22px,3vw,36px)}.product-type{color:#ffa300;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;font-weight:700}.card-copy h3{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.15;margin-block:10px}.card-copy>p:not(.product-type){color:#c0cbc3;line-height:1.6;max-width:48ch}.card-link{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:10px 0;color:#f7f7f4;text-decoration:none;font-weight:700}.card-link span{color:#ffa300;transition:transform .2s}.card-link:hover span{transform:translateX(5px)}.empty-state{padding-block:30px;color:#c0cbc3}.empty-state button{border:0;background:none;color:#ffa300;font:inherit;text-decoration:underline;cursor:pointer}.product-card[hidden]{display:none}@keyframes card-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}:focus-visible{outline:3px solid #ffa300;outline-offset:4px}@media(max-width:700px){.catalog-wrap{width:calc(100% - 40px)}.catalog-hero{min-height:68svh}.catalog-hero .catalog-wrap{padding-block:72px}.catalog-hero h1{font-size:clamp(3rem,14vw,5rem)}.section-head{display:block}.section-head>p{margin-top:18px}.filters{margin-top:32px}.catalog-grid{grid-template-columns:minmax(0,1fr);gap:18px}.card-image{aspect-ratio:1.3}.card-copy{padding:24px}.catalog-list{padding-block:64px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
-.catalog-wrap { width:min(var(--content-width),calc(100% - var(--gutter)*2)); }
-.catalog-hero { min-height:0; }
-.catalog-hero .catalog-wrap { padding-block:72px; }
-.catalog-hero h1 { font-size:clamp(2.25rem,3.5vw,3.5rem); line-height:1.2; letter-spacing:-.02em; max-width:22ch; }
-.lead { font-size:1.0625rem; line-height:1.6; max-width:62ch; }
-.section-head h2 { font-size:clamp(1.75rem,2.5vw,2.5rem); line-height:1.25; letter-spacing:-.02em; }
-.card-copy h3 { font-size:clamp(1.5rem,2vw,2rem); line-height:1.25; letter-spacing:-.015em; }
-.result-count { font-variant-numeric:tabular-nums; }
-.hero-mark { font-size:clamp(8rem,22vw,22rem); }
-@media(max-width:700px) { .catalog-wrap { width:calc(100% - var(--gutter)*2); } .catalog-hero .catalog-wrap { padding-block:48px; } .catalog-hero h1 { font-size:clamp(2rem,7vw,2.75rem); } .section-head { gap:24px; } }
-
-.catalog-page { --content-width:1600px; --gutter:40px; }
-.catalog-wrap { inline-size:min(1600px,calc(100% - var(--gutter)*2)); width:min(1600px,calc(100% - var(--gutter)*2)); flex-shrink:0; min-inline-size:0; margin-inline:auto; }
-.catalog-hero h1 { font-size:clamp(1.875rem,2.5vw,2.75rem); line-height:1.25; max-inline-size:30ch; }
-.section-head h2 { font-size:clamp(1.5rem,2vw,2rem); line-height:1.3; }
-.card-copy h3 { font-size:1.5rem; line-height:1.3; }
-.lead,.section-head>p,.card-copy>p:not(.product-type) { font-size:1rem; line-height:1.6; }
-.card-link,.filters button { font-size:.875rem; }
-.catalog-hero .catalog-wrap { padding-block:56px; }
-.catalog-list { padding-block:64px; }
-.hero-mark { display:none; }
-@media(max-width:1099px) { .catalog-page { --gutter:clamp(40px,5vw,96px); } }
-@media(max-width:600px) { .catalog-page { --gutter:20px; } .catalog-hero h1 { font-size:2rem; } .catalog-hero .catalog-wrap { padding-block:40px; } }
-
-.catalog-hero { isolation:isolate; }
-.catalog-hero .catalog-wrap { padding-block:72px; }
-.catalog-hero h1,.catalog-hero .lead,.catalog-hero .eyebrow,.catalog-hero .scroll-link { position:relative; z-index:1; }
-.hero-mark { display:block; position:absolute; width:min(48%,720px); height:auto; right:0; top:50%; transform:translateY(-50%); opacity:.055; pointer-events:none; }
-.catalog-hero .lead { max-width:52ch; }
-.catalog-list { border-top:1px solid #ffffff0d; }
-.filters { margin-top:32px; }
-.card-copy { display:flex; flex-direction:column; align-items:flex-start; padding:28px; min-height:240px; }
-.card-copy h3 { margin-block:8px 14px; font-size:1.625rem; }
-.card-copy>p:not(.product-type) { max-width:52ch; }
-.card-link { margin-top:auto; padding-top:24px; width:100%; justify-content:space-between; }
-.card-image { aspect-ratio:1.85; }
-.product-card[data-category="scooter"] .card-image img { object-fit:contain; }
-@media(max-width:700px) { .catalog-hero .catalog-wrap { padding-block:44px 56px; } .hero-mark { width:75%; top:auto; bottom:12px; transform:none; right:-8%; opacity:.04; } .card-copy { padding:24px; min-height:230px; } .card-image { aspect-ratio:1.5; } }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .section-head, .filters, .card-copy {
-        animation: reveal-content linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 65%;
-      }
-    }
-  }
-  @keyframes reveal-content {
-    from { opacity: .35; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .catalog-page { background:var(--color-bg); }
+  .catalog-hero { position:relative; isolation:isolate; display:flex; align-items:center; min-block-size:clamp(480px,65vw,720px); overflow:hidden; background:#10110e; color:#f4f3ee; }
+  .catalog-hero>img,.catalog-shade { position:absolute; z-index:-2; inset:0; inline-size:100%; block-size:100%; object-fit:cover; }
+  .catalog-hero>img { object-position:right center; }
+  .catalog-shade { z-index:-1; background:linear-gradient(90deg,rgb(8 9 7 / .94),rgb(8 9 7 / .78) 35%,rgb(8 9 7 / .12) 88%); }
+  .catalog-copy { padding-block:92px; }
+  .catalog-copy .eyebrow { color:var(--color-accent); }
+  .catalog-copy h1 { max-inline-size:14ch; margin-block:16px; font-size:clamp(2.75rem,5vw,4.75rem); line-height:1.02; }
+  .catalog-copy>p:not(.eyebrow) { max-inline-size:53ch; color:#deded6; font-size:clamp(1rem,1.3vw,1.125rem); line-height:1.65; }
+  .catalog-copy .button { margin-block-start:24px; }
+  .category-list { padding-block:var(--space-section); }
+  .catalog-heading { display:flex; align-items:end; justify-content:space-between; gap:42px; }
+  .catalog-heading h2 { max-inline-size:14ch; margin-block-start:14px; }
+  .catalog-heading>p { max-inline-size:47ch; color:var(--color-muted); line-height:1.7; }
+  .model-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-block-start:38px; }
+  .model-card { overflow:hidden; border:1px solid #11110e1c; border-radius:var(--radius-card); background:var(--color-surface); }
+  .model-image { position:relative; display:block; aspect-ratio:1.55; overflow:hidden; background:#141512; color:#fff; }
+  .model-image::after { position:absolute; inset:0; content:''; background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 42%,rgba(0,0,0,.16)); }
+  .model-image img { width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+  .model-image:hover img { transform:scale(1.035); }
+  .model-index,.model-arrow { position:absolute; z-index:1; }
+  .model-index { inset:20px auto auto 20px; font-size:.7rem; font-weight:800; letter-spacing:.12em; }
+  .model-arrow { inset:16px 16px auto auto; display:grid; place-items:center; inline-size:40px; block-size:40px; border-radius:50%; background:var(--color-accent); color:var(--color-ink); }
+  .model-copy { display:flex; flex-direction:column; justify-content:space-between; gap:24px; min-block-size:310px; padding:clamp(22px,3vw,34px); }
+  .model-copy .eyebrow { margin-block-end:10px; }
+  .model-copy h3 { margin:0 0 10px; font-size:clamp(1.65rem,2.4vw,2.25rem); }
+  .model-copy>div:first-child>p:last-child { max-inline-size:42ch; color:var(--color-muted); line-height:1.65; }
+  .model-buy { display:grid; gap:4px; }
+  .model-buy strong { font-size:1.55rem; letter-spacing:-.035em; }
+  .model-buy>span { color:var(--color-muted); font-size:.8125rem; }
+  .model-buy .button { width:max-content; margin-block-start:12px; }
+  .catalog-filters { display:flex; flex-wrap:wrap; gap:9px; margin-block-start:34px; }
+  .catalog-filters button { min-block-size:44px; padding:10px 18px; border:1px solid #11110e3a; border-radius:99px; background:transparent; font-size:.8125rem; font-weight:750; }
+  .catalog-filters button:hover { border-color:var(--color-ink); }
+  .catalog-filters button[aria-pressed="true"] { border-color:var(--color-accent); background:var(--color-accent); }
+  .filter-status { min-block-size:25px; margin-block-start:20px; color:var(--color-muted); font-size:.75rem; }
+  .catalog-grid { display:grid; grid-template-columns:minmax(0,1080px); justify-content:center; gap:24px; margin-block-start:38px; }
+  .catalog-card { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); overflow:hidden; border:1px solid #11110e1c; border-radius:var(--radius-card); background:var(--color-surface); }
+  .catalog-photo { position:relative; display:block; min-block-size:390px; overflow:hidden; background:#181a16; }
+  .catalog-photo img { inline-size:100%; block-size:100%; object-fit:cover; transition:transform .65s cubic-bezier(.2,.8,.2,1); }
+  .catalog-photo:hover img { transform:scale(1.035); }
+  .photo-arrow { position:absolute; inset-inline-end:16px; inset-block-start:16px; display:grid; place-items:center; inline-size:40px; block-size:40px; border-radius:50%; background:var(--color-accent); color:var(--color-ink); font-size:1.125rem; }
+  .catalog-details { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(28px,4vw,54px); }
+  .catalog-details h3 { margin-block:9px; font-size:clamp(1.5rem,2.4vw,2.25rem); }
+  .catalog-details>p:not(.eyebrow) { max-inline-size:42ch; color:var(--color-muted); font-size:.9375rem; line-height:1.7; }
+  .catalog-link { display:inline-flex; align-items:center; gap:12px; margin-block-start:20px; padding-block-end:4px; border-block-end:1px solid var(--color-ink); font-weight:800; text-decoration:none; }
+  .catalog-note { margin-block-start:22px; color:var(--color-muted); font-size:.75rem; }
+  .catalog-cta { padding-block:clamp(56px,8vw,100px); background:var(--color-accent); }
+  .catalog-cta h2 { max-inline-size:15ch; margin-block:12px; }
+  .catalog-cta>div>p:not(.eyebrow) { max-inline-size:58ch; line-height:1.65; }
+  .catalog-cta .button { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-block-size:52px; margin-block-start:22px; padding:8px 12px 8px 22px; border:1px solid transparent; border-radius:var(--radius-control); background:var(--color-dark); color:#fff; font-size:.9375rem; font-weight:750; line-height:1.2; text-decoration:none; transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease; }
+  .catalog-cta .cta-arrow { display:grid; place-items:center; inline-size:32px; block-size:32px; border-radius:50%; background:var(--color-accent); color:var(--color-ink); transition:transform .18s ease; }
+  .catalog-cta .button:hover { transform:translateY(-2px); background:#20211d; box-shadow:0 8px 20px rgb(0 0 0 / .16); }
+  .catalog-cta .button:hover .cta-arrow { transform:rotate(45deg); }
+  .catalog-cta .button:focus-visible { outline:3px solid var(--color-focus); outline-offset:4px; }
+  .catalog-cta .button:active { transform:scale(.98); }
+  @media(max-width:800px) { .catalog-heading { align-items:start; flex-direction:column; gap:16px; } .catalog-grid { grid-template-columns:1fr; max-inline-size:700px; } .catalog-card { grid-template-columns:1fr; } .catalog-photo { min-block-size:unset; aspect-ratio:1.5; } .model-grid { grid-template-columns:1fr; } .model-card { max-inline-size:700px; } }
+  @media(max-width:600px) { .catalog-hero { min-block-size:560px; } .catalog-hero>img { object-position:70% center; } .catalog-shade { background:linear-gradient(180deg,rgb(8 9 7 / .82),rgb(8 9 7 / .65) 54%,rgb(8 9 7 / .24)); } .catalog-copy { padding-block:70px; } .catalog-copy h1 { max-inline-size:13ch; font-size:clamp(2.35rem,10.3vw,3.35rem); } .catalog-photo { aspect-ratio:1.25; } }
+  html.js-motion [data-reveal] { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1); }
+  html.js-motion [data-reveal].is-visible { opacity:1; transform:translateY(0); }
 </style>
+<script>
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const filterableCards = [...document.querySelectorAll<HTMLElement>('[data-filterable]')];
+  const filterStatus = document.querySelector<HTMLElement>('.filter-status');
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    let visible = 0;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    filterableCards.forEach((card) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (filterStatus) filterStatus.textContent = `${visible} ${visible === 1 ? 'opção encontrada' : 'opções encontradas'}.`;
+  }));
+  const requestedFilter = new URLSearchParams(location.search).get('categoria');
+  filterButtons.find((button) => button.dataset.filter === requestedFilter)?.click();
+</script>

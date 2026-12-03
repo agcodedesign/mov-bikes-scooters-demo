@@ -1,199 +1,175 @@
 ---
-import Button from '../ui/Button.astro';
 import { site } from '../../config/site';
 const slides = [
-  { src: 'mov-mobilidade-orla', alt: 'Uma mulher percorre a ciclovia da orla em um veículo elétrico MOV.', widths: [768,1280,1920,2560], position: '80% center' },
-  { src: 'mov-ciclista-orla', alt: 'Um ciclista com capacete percorre a orla em uma bicicleta elétrica MOV.', widths: [768,1280,1920], position: '78% center' },
-  { src: 'mov-scooter-cidade', alt: 'Um condutor com capacete utiliza uma scooter elétrica em uma rua urbana.', widths: [768,1280,1920], position: '75% center' },
+  { title: ['Qual modelo combina', 'com o seu caminho?'], description: 'Apresente seu trajeto à equipe Muvi-E e descubra quais características observar nos modelos disponíveis em Palhoça.', image: '/images/hero/muvie-scooter-palhoca', alt: 'Scooter elétrica em uma cena urbana arborizada.' },
+  { title: ['Marcas e modelos', 'para conhecer de perto.'], description: 'A Muvi-E apresenta bicicletas e scooters elétricas em Palhoça. Converse com a equipe para conferir os modelos e as condições atuais.', image: '/images/hero/muvie-scooter-palhoca', alt: 'Scooter elétrica em uma cena urbana arborizada.' },
+  { title: ['Encontre seu ritmo', 'e siga pela cidade.'], description: 'Cada trajeto tem suas particularidades. Explore a vitrine Muvi-E e leve as suas dúvidas para uma conversa com a equipe.', image: '/images/hero/muvie-scooter-noite', alt: 'Scooter elétrica percorre uma avenida urbana ao entardecer.' },
 ];
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-inner">
-    <div class="hero-content">
-      <div class="hero-accent" aria-hidden="true"></div>
-      <p class="hero-eyebrow">Mobilidade para o seu dia.</p>
-      <h1 id="hero-title"><span><span>Sua cidade.</span></span><span><span>Seu ritmo.</span></span><span><span>Seu caminho.</span></span></h1>
-      <p class="hero-description">Descubra uma nova maneira de se movimentar com bicicletas e scooters elétricas pensadas para acompanhar sua rotina.</p>
+<section class="hero" aria-label="Conheça a Muvi-E" tabindex="0" data-hero>
+  <div class="hero-media" aria-hidden="true">
+    {slides.map((slide, index) => <figure class:list={['hero-slide', index === 0 && 'is-active']} data-slide={index} aria-hidden={index !== 0}>
+      <picture><source media="(max-width: 700px)" srcset={`${slide.image}-mobile-768.webp`} /><img src={`${slide.image}-1920.webp`} width="1920" height="820" alt="" fetchpriority={index === 0 ? 'high' : 'low'} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></picture>
+    </figure>)}
+  </div>
+  <div class="hero-inner container">
+    <div class="hero-copy" data-hero-copy>
+      <p class="hero-location"><span aria-hidden="true"></span> MUVI-E <span class="location-separator">/</span> PALHOÇA, SC</p>
+      <p class="hero-eyebrow">SUA NOVA FORMA DE RODAR</p>
+      <h1 data-hero-title><span>Qual modelo combina</span><span>com o seu caminho?</span></h1>
+      <p class="hero-description" data-hero-description>{slides[0].description}</p>
       <div class="hero-actions">
-        <Button href="/catalogo/">Explorar modelos</Button>
-        <Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'} variant="text">Falar com a equipe <span aria-hidden="true">→</span></Button>
+        <a class="button button--primary" href="/catalogo/">Ver modelos <span aria-hidden="true">↓</span></a>
+        <a class="hero-secondary" href={site.instagram} target="_blank" rel="noopener noreferrer">Falar com a equipe <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
-  <div class="hero-media" aria-label="Imagens da mobilidade MOV" aria-roledescription="carrossel" role="region">
-    {slides.map((slide, index) => <div class:list={['hero-slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0} role="group" aria-roledescription="slide" aria-label={`${index + 1} de ${slides.length}`} style={`--slide-position: ${slide.position}`}>
-      <picture>
-        <source media="(max-width: 600px)" srcset={[480,768,941].map(width => `/images/hero/${slide.src}-mobile-v1-${width}.webp ${width}w`).join(', ')} sizes="100vw" width="941" height="1672" />
-        <source media="(min-width: 601px)" srcset={[1280,1920,2089].map(width => `/images/hero/${slide.src}-ultrawide-v1-${width}.webp ${width}w`).join(', ')} sizes="100vw" width="2089" height="753" />
-        <img src={`/images/hero/${slide.src}-1920.webp`} srcset={slide.widths.map(width => `/images/hero/${slide.src}-${width}.webp ${width}w`).join(', ')} sizes="100vw" width="2752" height="1536" alt={slide.alt} fetchpriority={index === 0 ? 'high' : 'low'} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-      </picture>
-    </div>)}
-  </div>
-  <div class="hero-controls" hidden>
-    <div class="hero-dots" aria-label="Selecionar imagem">
-      {slides.map((_, index) => <button type="button" data-slide={index} aria-label={`Mostrar imagem ${index + 1}`} aria-current={index === 0 ? 'true' : undefined}><span></span></button>)}
+  <div class="hero-controls" aria-label="Controles do destaque">
+    <button type="button" class="hero-arrow" data-prev aria-label="Cena anterior"><span aria-hidden="true">←</span></button>
+    <div class="hero-dots" role="group" aria-label="Escolher cena">
+      {slides.map((_, index) => <button type="button" data-dot={index} aria-label={`Mostrar cena ${index + 1}`} aria-current={index === 0 ? 'true' : undefined}><span aria-hidden="true"></span></button>)}
     </div>
-    <button type="button" data-pause aria-label="Pausar imagens"><span aria-hidden="true">Ⅱ</span></button>
+    <button type="button" class="hero-arrow" data-next aria-label="Próxima cena"><span aria-hidden="true">→</span></button>
+    <button type="button" class="hero-pause" data-pause aria-label="Pausar troca automática" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+    <span class="hero-progress" aria-hidden="true"><span data-progress></span></span>
   </div>
 </section>
-<script>
-  const hero = document.querySelector<HTMLElement>('.hero');
-  if (hero) {
-    const frames = [...hero.querySelectorAll<HTMLElement>('.hero-slide')];
-    const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-slide]')];
-    const controls = hero.querySelector<HTMLElement>('.hero-controls')!;
-    const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
-    let paused = reduced.matches;
-    let dragging = false;
-    let visible = true;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!paused && !dragging && visible && !document.hidden && document.documentElement.dataset.movIntro !== 'loading' && !hero.contains(document.activeElement)) {
-        timer = setTimeout(() => show(index + 1), 5000);
-      }
-    };
-    const show = (next: number) => {
-      const previous = index;
-      hero.style.setProperty('--wipe-from', next < index ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
-      index = (next + frames.length) % frames.length;
-      frames.forEach((frame, i) => { frame.classList.toggle('is-active', i === index); frame.classList.toggle('is-previous', i === previous && previous !== index); frame.setAttribute('aria-hidden', String(i !== index)); });
-      dots.forEach((dot, i) => { if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
-      schedule();
-    };
-    const updatePause = () => {
-      pause.setAttribute('aria-label', paused ? 'Reproduzir imagens' : 'Pausar imagens');
-      pause.querySelector('span')!.textContent = paused ? '▶' : 'Ⅱ';
-      schedule();
-    };
-    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
-    pause.addEventListener('click', () => { paused = !paused; updatePause(); });
-    hero.addEventListener('focusin', schedule);
-    hero.addEventListener('focusout', () => queueMicrotask(schedule));
-    document.addEventListener('visibilitychange', schedule);
-    document.addEventListener('mov:intro-ready', schedule, { once: true });
-    reduced.addEventListener('change', () => { paused = reduced.matches; updatePause(); });
-    const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); });
-    observer.observe(hero);
+<script define:vars={{ slides }}>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const copy = hero?.querySelector<HTMLElement>('[data-hero-copy]');
+  const title = hero?.querySelector<HTMLElement>('[data-hero-title]');
+  const description = hero?.querySelector<HTMLElement>('[data-hero-description]');
+  const slidesEls = [...(hero?.querySelectorAll<HTMLElement>('[data-slide]') ?? [])];
+  const dots = [...(hero?.querySelectorAll<HTMLButtonElement>('[data-dot]') ?? [])];
+  const pause = hero?.querySelector<HTMLButtonElement>('[data-pause]');
+  const progress = hero?.querySelector<HTMLElement>('[data-progress]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && title && description && slidesEls.length) {
+    let active = 0;
+    let paused = reducedMotion.matches;
+    let timer = 0;
     let start: { x: number; y: number; id: number } | undefined;
-    let moved = false;
-    let dragFrame = 0;
-    let dragShift = 0;
-    const settleDrag = () => {
-      cancelAnimationFrame(dragFrame);
-      dragFrame = 0;
-      hero.style.removeProperty('--drag-shift');
-      hero.classList.remove('is-dragging');
-    };
-    hero.addEventListener('dragstart', event => event.preventDefault());
-    hero.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('a,button,input')) return;
-      start = { x: event.clientX, y: event.clientY, id: event.pointerId };
-      dragging = true;
-      moved = false;
-      hero.setPointerCapture(event.pointerId);
-      hero.classList.add('is-dragging');
-      schedule();
-    });
-    hero.addEventListener('pointermove', event => {
-      if (!start || event.pointerId !== start.id) return;
-      const dx = event.clientX - start.x;
-      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(event.clientY - start.y)) {
-        moved = true;
-        if (!reduced.matches) {
-          dragShift = Math.max(-24, Math.min(24, dx * .1));
-          if (!dragFrame) dragFrame = requestAnimationFrame(() => {
-            hero.style.setProperty('--drag-shift', `${dragShift}px`);
-            dragFrame = 0;
-          });
-        }
+    const duration = 7600;
+    const render = (next: number) => {
+      active = (next + slides.length) % slides.length;
+      slidesEls.forEach((node, index) => {
+        node.classList.toggle('is-active', index === active);
+        node.classList.toggle('is-previous', index === (active + slides.length - 1) % slides.length);
+        node.setAttribute('aria-hidden', String(index !== active));
+      });
+      dots.forEach((dot, index) => {
+        if (index === active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+      });
+      title.querySelectorAll('span').forEach((line, index) => { line.textContent = slides[active].title[index] ?? ''; });
+      description.textContent = slides[active].description;
+      copy?.classList.remove('is-entering');
+      void copy?.offsetWidth;
+      copy?.classList.add('is-entering');
+      if (progress) {
+        progress.style.animation = 'none';
+        void progress.offsetWidth;
+        progress.style.animation = paused ? 'none' : `hero-progress ${duration}ms linear forwards`;
       }
+    };
+    const stop = () => { window.clearInterval(timer); timer = 0; };
+    const startTimer = () => {
+      stop();
+      if (paused || document.hidden || reducedMotion.matches) return;
+      timer = window.setInterval(() => render(active + 1), duration);
+      if (progress) { progress.style.animation = 'none'; void progress.offsetWidth; progress.style.animation = `hero-progress ${duration}ms linear forwards`; }
+    };
+    hero.querySelector('[data-prev]')?.addEventListener('click', () => { render(active - 1); startTimer(); });
+    hero.querySelector('[data-next]')?.addEventListener('click', () => { render(active + 1); startTimer(); });
+    dots.forEach(dot => dot.addEventListener('click', () => { render(Number(dot.dataset.dot)); startTimer(); }));
+    pause?.addEventListener('click', () => {
+      paused = !paused;
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.setAttribute('aria-label', paused ? 'Retomar troca automática' : 'Pausar troca automática');
+      pause.querySelector('span')!.textContent = paused ? '▶' : 'Ⅱ';
+      if (paused) stop(); else startTimer();
+      if (progress) progress.style.animationPlayState = paused ? 'paused' : 'running';
     });
-    const endDrag = (event: PointerEvent, cancelled = false) => {
+    hero.addEventListener('pointerdown', event => {
+      if ((event.target as HTMLElement).closest('a,button')) return;
+      start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    });
+    hero.addEventListener('pointerup', event => {
       if (!start || event.pointerId !== start.id) return;
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
-      if (!cancelled && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) show(index + (dx < 0 ? 1 : -1));
-      if (hero.hasPointerCapture(event.pointerId)) hero.releasePointerCapture(event.pointerId);
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) { render(active + (dx < 0 ? 1 : -1)); startTimer(); }
       start = undefined;
-      dragging = false;
-      settleDrag();
-      schedule();
-    };
-    hero.addEventListener('pointerup', event => endDrag(event));
-    hero.addEventListener('pointercancel', event => endDrag(event, true));
-    hero.addEventListener('lostpointercapture', () => { start = undefined; dragging = false; settleDrag(); schedule(); });
-    hero.addEventListener('click', event => { if (moved) { event.preventDefault(); moved = false; } }, true);
-    window.addEventListener('pagehide', () => { clearTimeout(timer); observer.disconnect(); settleDrag(); });
-    window.addEventListener('pageshow', () => { observer.observe(hero); schedule(); });
-    controls.hidden = false;
-    updatePause();
+    });
+    hero.addEventListener('pointercancel', () => { start = undefined; });
+    hero.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') { render(active + 1); startTimer(); }
+      if (event.key === 'ArrowLeft') { render(active - 1); startTimer(); }
+    });
+    document.addEventListener('visibilitychange', startTimer);
+    reducedMotion.addEventListener('change', event => { paused = event.matches; if (pause) { pause.disabled = event.matches; pause.setAttribute('aria-pressed', String(paused)); } if (paused) stop(); else startTimer(); });
+    if (pause && reducedMotion.matches) { pause.disabled = true; pause.setAttribute('aria-label', 'Troca automática desativada pela preferência de movimento reduzido'); }
+    startTimer();
+    window.addEventListener('pagehide', stop, { once: true });
   }
 </script>
 <style>
-  .hero { position: relative; isolation: isolate; background: var(--color-ink); color: var(--color-bg); touch-action: pan-y pinch-zoom; cursor: grab; }
-  .hero.is-dragging { cursor: grabbing; user-select: none; }
-  .hero-media { position: absolute; inset: 0; z-index: -2; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-slide picture { transition: translate 360ms cubic-bezier(.2,.8,.2,1); }
-    .hero-slide.is-active picture { translate: var(--drag-shift, 0px) 0; }
-    .hero.is-dragging .hero-slide.is-active picture { transition: none; will-change: translate; }
+  .hero { position:relative; isolation:isolate; min-block-size:min(800px,calc(100svh - 86px)); min-block-size:max(620px,min(820px,calc(100svh - 86px))); overflow:hidden; background:var(--color-dark); color:#f6f5ee; touch-action:pan-y pinch-zoom; }
+  .hero-media { position:absolute; z-index:-2; inset:0; overflow:hidden; background:#11130f; }
+  .hero-slide { position:absolute; inset:0; margin:0; opacity:0; transition:opacity 850ms cubic-bezier(.22,.7,.23,1); }
+  .hero-slide.is-active { opacity:1; z-index:1; }
+  .hero-slide picture,.hero-slide img { display:block; inline-size:100%; block-size:100%; }
+  .hero-slide img { object-fit:cover; object-position:center; transform:scale(1.055); transition:transform 8s cubic-bezier(.16,.7,.2,1); }
+  .hero-slide.is-active img { transform:scale(1); }
+  .hero::after { position:absolute; z-index:-1; inset:0; content:''; background:linear-gradient(90deg,#080a08 0%,rgb(8 10 8 / .91) 23%,rgb(8 10 8 / .62) 45%,rgb(8 10 8 / .06) 76%),linear-gradient(0deg,rgb(8 10 8 / .56),transparent 32%); pointer-events:none; }
+  .hero-inner { display:flex; align-items:center; min-block-size:inherit; padding-block:84px 112px; pointer-events:none; }
+  .hero-copy { max-inline-size:780px; pointer-events:auto; }
+  .hero-location { display:flex; align-items:center; gap:9px; margin-block-end:34px; color:#e0e0d8; font-size:.6875rem; font-weight:800; letter-spacing:.15em; }
+  .hero-location>span:first-child { inline-size:8px; block-size:8px; border-radius:50%; background:var(--color-accent); box-shadow:0 0 18px #ffdc00a0; }
+  .location-separator { color:#93948c; }
+  .hero-eyebrow { margin-block-end:17px; color:var(--color-accent); font-size:.75rem; font-weight:800; letter-spacing:.14em; }
+  .hero h1 { max-inline-size:16ch; font-size:clamp(3rem,5.1vw,5.4rem); line-height:1; letter-spacing:-.045em; }
+  .hero h1 span { display:block; }
+  .hero-description { max-inline-size:54ch; margin-block-start:22px; color:#ddded7; font-size:clamp(1rem,1.3vw,1.25rem); line-height:1.6; }
+  .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px 26px; margin-block-start:30px; }
+  .button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-block-size:54px; padding:14px 22px; border:0; border-radius:99px; background:var(--color-accent); color:var(--color-ink); font-size:.9375rem; font-weight:800; text-decoration:none; }
+  .button:hover { background:var(--color-accent-hover); transform:translateY(-2px); }
+  .hero-secondary { display:inline-flex; align-items:center; gap:10px; min-block-size:44px; color:#f4f3ee; font-weight:750; text-decoration:none; }
+  .hero-secondary:hover { color:var(--color-accent); }
+  .hero-controls { position:absolute; z-index:2; inset-inline-end:max(var(--gutter),calc((100vw - var(--content-width))/2 + 40px)); inset-block-end:28px; display:flex; align-items:center; gap:12px; min-block-size:48px; padding:8px 10px; border:1px solid #ffffff2d; border-radius:99px; background:rgb(10 11 9 / .66); color:#fff; backdrop-filter:blur(14px); }
+  .hero-arrow,.hero-pause { display:grid; place-items:center; flex:0 0 34px; inline-size:34px; block-size:34px; padding:0; border:0; border-radius:50%; background:transparent; color:#f6f5ee; font-size:1rem; }
+  .hero-arrow:hover,.hero-pause:hover { background:#ffffff20; }
+  .hero-pause { background:var(--color-accent); color:#111; font-size:.75rem; }
+  .hero-dots { display:flex; align-items:center; gap:4px; }
+  .hero-dots button { display:grid; place-items:center; inline-size:30px; block-size:34px; padding:0; border:0; background:transparent; }
+  .hero-dots button span { inline-size:6px; block-size:6px; border-radius:99px; background:#ffffff8c; transition:all .3s ease; }
+  .hero-dots button[aria-current="true"] span { inline-size:20px; background:var(--color-accent); }
+  .hero-progress { position:absolute; inset-inline:12px; inset-block-end:-3px; height:2px; overflow:hidden; background:#ffffff32; }
+  .hero-progress span { display:block; inline-size:100%; block-size:100%; background:var(--color-accent); transform:scaleX(0); transform-origin:left; }
+  @keyframes hero-progress { to { transform:scaleX(1); } }
+  @media (prefers-reduced-motion:no-preference) {
+    .hero-copy.is-entering .hero-location,.hero-copy.is-entering .hero-eyebrow,.hero-copy.is-entering h1,.hero-copy.is-entering .hero-description,.hero-copy.is-entering .hero-actions { animation:copy-in .65s cubic-bezier(.2,.75,.2,1) both; }
+    .hero-copy.is-entering .hero-eyebrow { animation-delay:70ms; }
+    .hero-copy.is-entering h1 { animation-delay:110ms; }
+    .hero-copy.is-entering .hero-description { animation-delay:170ms; }
+    .hero-copy.is-entering .hero-actions { animation-delay:230ms; }
+    @keyframes copy-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
   }
-  .hero-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .hero-slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
-  .hero-slide.is-previous { opacity: 1; }
-  .hero-slide picture { display: block; block-size: 100%; }
-  .hero-controls { position: absolute; left: 50%; transform: translateX(-50%); inset-block-end: 20px; z-index: 3; display: flex; align-items: center; gap: 8px; color: #fff; }
-  .hero-controls button { display: grid; place-items: center; min-inline-size: 32px; min-block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: .875rem; }
-  .hero-controls button:hover span { opacity: .75; }
-  .hero-controls [data-pause] { inline-size: 32px; min-block-size: 32px; background: rgb(23 34 29 / .7); }
-  .hero-dots { display: flex; }
-  .hero-dots button { min-inline-size: 32px; }
-  .hero-dots span { inline-size: 20px; block-size: 7px; transform: scaleX(.35); border-radius: 999px; background: #fff; box-shadow: 0 1px 5px #0009; }
-  .hero-dots [aria-current="true"] span { transform: scaleX(1); background: var(--color-accent); }
-  @media (prefers-reduced-motion: no-preference) { .hero-dots span { transition: transform 320ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease; } }
-  @media (prefers-reduced-motion: no-preference) { .hero-slide { transition: opacity 700ms ease; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-slide.is-active { animation: hero-frame-reveal 1200ms cubic-bezier(.76,0,.24,1) both; }
-    @keyframes hero-frame-reveal { from { clip-path: var(--wipe-from, inset(0 0 0 100%)); } to { clip-path: inset(0 0 0 0); } }
+  @media (min-width:701px) { .hero-slide img { object-position:right center; } }
+  @media (max-width:700px) {
+    .hero { min-block-size:max(730px,calc(100svh - 72px)); }
+    .hero-slide img { object-position:72% center; }
+    .hero::after { background:linear-gradient(180deg,#090a08 0%,rgb(9 10 8 / .95) 20%,rgb(9 10 8 / .72) 42%,rgb(9 10 8 / .14) 76%,rgb(9 10 8 / .6) 100%); }
+    .hero-inner { align-items:flex-start; padding-block:44px 130px; }
+    .hero-copy { max-inline-size:520px; }
+    .hero-location { margin-block-end:28px; font-size:.625rem; }
+    .hero-eyebrow { margin-block-end:13px; font-size:.6875rem; }
+    .hero h1 { max-inline-size:13ch; font-size:clamp(2.85rem,10.5vw,4rem); line-height:1.02; letter-spacing:-.04em; }
+    .hero-description { max-inline-size:44ch; margin-block-start:16px; font-size:1rem; line-height:1.5; }
+    .hero-actions { gap:7px 18px; margin-block-start:22px; }
+    .button { min-block-size:48px; padding:12px 17px; font-size:.875rem; }
+    .hero-secondary { font-size:.8125rem; }
+    .hero-controls { inset-inline-start:50%; inset-inline-end:auto; transform:translateX(-50%); inset-block-end:22px; gap:9px; }
   }
-  .hero-media img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; }
-  @media (min-width: 601px) { .hero-media img { object-position: right center; } }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #17221d 0%, rgb(23 34 29 / .48) 52%, transparent 100%); pointer-events: none; }
-  .hero-inner { min-block-size: 690px; display: flex; align-items: center; padding-block: 72px; }
-  .hero-content { max-inline-size: 530px; }
-  .hero-accent { inline-size: 92px; block-size: 5px; margin-block-end: 20px; background: var(--color-accent); }
-  .hero-eyebrow { font-size: .9375rem; font-weight: 700; text-transform: uppercase; color: var(--color-gray); margin-block-end: 8px; }
-  h1 { font-size: clamp(3rem, 4.87vw, 4.375rem); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
-  h1 > span { display: block; overflow: clip; }
-  h1 > span > span { display: block; transform-origin: left bottom; }
-  .hero-description { font-size: 1.25rem; line-height: 1.3; color: var(--color-gray); max-inline-size: 450px; margin-block-start: 12px; }
-  .hero-actions { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; margin-block-start: 20px; }
-  .hero-actions :global(.button) { min-block-size: 54px; font-size: 1.125rem; }
-  @media (min-width: 601px) and (max-width: 1099px) {
-    .hero-inner { min-block-size: 580px; padding-block: 48px; }
-    .hero-content { max-inline-size: 460px; }
-    h1 { font-size: 3rem; }
-    .hero-description { font-size: 1.0625rem; max-inline-size: 350px; line-height: 1.5; }
-    .hero-actions { gap: 16px; }
-    .hero-actions :global(.button) { font-size: .9375rem; }
-    .hero::after { background: linear-gradient(90deg, rgb(23 34 29 / .95), rgb(23 34 29 / .65) 50%, rgb(23 34 29 / .08)); }
-  }
-  @media (max-width: 600px) {
-    .hero { background: var(--color-ink); padding-block-end: 0; }
-    .hero-media { position: absolute; inset: 0; block-size: 100%; z-index: -2; }
-    .hero-media img { object-position: center; }
-    .hero-inner { display: block; min-block-size: max(760px, 178vw); padding-block: 36px 340px; }
-    .hero::after { display: block; background: linear-gradient(180deg, rgb(15 22 20 / .94) 0%, rgb(15 22 20 / .84) 22%, rgb(15 22 20 / .68) 40%, rgb(15 22 20 / .36) 55%, rgb(15 22 20 / .08) 72%, transparent 86%), linear-gradient(0deg, rgb(15 22 20 / .24), transparent 18%); }
-    .hero-content h1, .hero-description, .hero-eyebrow { text-shadow: 0 2px 16px rgb(0 0 0 / .16); }
-    .hero-content { max-inline-size: none; }
-    .hero-accent { inline-size: 64px; block-size: 4px; margin-block-end: 16px; }
-    .hero-eyebrow { font-size: .75rem; }
-    h1 { font-size: clamp(2.5rem, 10.8vw, 3.125rem); }
-    .hero-description { font-size: 1rem; line-height: 1.5; margin-block-start: 18px; }
-    .hero-actions { gap: 8px; margin-block-start: 24px; align-items: stretch; }
-    .hero-actions :global(.button) { font-size: .9375rem; min-block-size: 48px; }
-  }
+  @media (max-width:380px) { .hero h1 { font-size:2.6rem; } .hero-actions { align-items:flex-start; flex-direction:column; } }
+  @media (prefers-reduced-motion:reduce) { .hero-slide,.hero-slide img,.hero-dots button span { transition:none; } .hero-slide img { transform:none; } }
 </style>

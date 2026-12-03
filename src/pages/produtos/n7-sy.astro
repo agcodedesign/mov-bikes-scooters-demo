@@ -12,7 +12,7 @@ import { site } from '../../config/site';
 const filmTimes=[0,3.1,6.8,7.8,9.2,9.94];
 const photoWidths=[640,960,1280,1920];
 ---
-<BaseLayout title="San Yang N7 | Explore cada detalhe — MOV" description="Conheça a San Yang N7: motor anunciado de 1.000 W, bateria removível e detalhes explorados em uma experiência visual controlada pela rolagem." homeMotion={false}>
+<BaseLayout title="San Yang N7 | Explore cada detalhe — Muvi-E" description="Conheça a San Yang N7: motor anunciado de 1.000 W, bateria removível e detalhes explorados em uma experiência visual controlada pela rolagem." homeMotion={false}>
   <Header />
   <main id="conteudo" tabindex="-1" class="product-page">
     <div class="product-breadcrumb container"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/catalogo/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">SY N7</span></div>
@@ -43,7 +43,7 @@ const photoWidths=[640,960,1280,1920];
           <p class="configuration-note">*Valores anunciados por revendedores. Autonomia e configuração variam conforme uso e unidade.</p>
           <div class="product-actions">
             <Button href="#tour-frame">Explorar a SY N7 <span aria-hidden="true">↓</span></Button>
-            <Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'} variant="text">Falar com a MOV <span aria-hidden="true">↗</span></Button>
+            <Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'} variant="text">Falar com a Muvi-E <span aria-hidden="true">↗</span></Button>
             {site.whatsapp && <Button href={site.whatsapp + '?text=' + encodeURIComponent(n7Offer.message)}>Comprar pelo WhatsApp <span aria-hidden="true">↗</span></Button>}
           </div>
         </div></article>
@@ -63,17 +63,17 @@ const photoWidths=[640,960,1280,1920];
     </section>
     </section>
     <PurchaseBenefits
-      payment={{ title: 'Formas de pagamento', description: 'Consulte as opções de pagamento da N7 com a MOV.' }}
+      payment={{ title: 'Formas de pagamento', description: 'Consulte as opções de pagamento da N7 com a Muvi-E.' }}
       warranty={{ title: 'Garantia de 6 meses', description: 'Cobertura para motor, bateria e módulo.' }}
     />
-    <section class="product-specs container" id="especificacoes" aria-labelledby="specs-title"><div><p class="eyebrow">Conheça o conjunto</p><h2 id="specs-title">Os detalhes<br />também contam.</h2><p>Uma referência da San Yang N7 a partir das especificações anunciadas por revendedores. A MOV pode confirmar a configuração da unidade disponível.</p></div><div><table><caption class="sr-only">Ficha de especificações anunciadas para a San Yang N7</caption><tbody>{productSpecs.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table><p class="specs-source">Fontes: <a href={productSource} target="_blank" rel="noopener noreferrer">R1 Elétricos ↗</a>, <a href={comparisonSource} target="_blank" rel="noopener noreferrer">Marca FCF ↗</a> e <a href={lightingSource} target="_blank" rel="noopener noreferrer">Eletron Motos &amp; Bike ↗</a>. Consultadas em 17/11/2026. Potência, velocidade e autonomia são dados publicados pelos revendedores; confirme a versão, a capacidade da bateria e os acessórios que acompanham a unidade com a MOV.</p></div></section>
+    <section class="product-specs container" id="especificacoes" aria-labelledby="specs-title"><div><p class="eyebrow">Conheça o conjunto</p><h2 id="specs-title">Os detalhes<br />também contam.</h2><p>Uma referência da San Yang N7 a partir das especificações anunciadas por revendedores. A Muvi-E pode confirmar a configuração da unidade disponível.</p></div><div><table><caption class="sr-only">Ficha de especificações anunciadas para a San Yang N7</caption><tbody>{productSpecs.map(([label,value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table><p class="specs-source">Fontes: <a href={productSource} target="_blank" rel="noopener noreferrer">R1 Elétricos ↗</a>, <a href={comparisonSource} target="_blank" rel="noopener noreferrer">Marca FCF ↗</a> e <a href={lightingSource} target="_blank" rel="noopener noreferrer">Eletron Motos &amp; Bike ↗</a>. Consultadas em 17/11/2026. Potência, velocidade e autonomia são dados publicados pelos revendedores; confirme a versão, a capacidade da bateria e os acessórios que acompanham a unidade com a Muvi-E.</p></div></section>
     <section class="product-faq container" aria-labelledby="faq-title"><h2 id="faq-title">Antes do próximo caminho.</h2><div>
       <details><summary>Qual é a autonomia anunciada da N7?</summary><p>As listagens consultadas informam até 50 km por carga. O alcance real pode mudar com o peso, o relevo, a velocidade e o modo de uso.</p></details>
       <details><summary>Como é a bateria?</summary><p>As fontes descrevem uma bateria de lítio removível. A tensão e a capacidade em Ah não são consistentes nas páginas consultadas; confirme esses dados para a unidade disponível.</p></details>
       <details><summary>Como explorar os detalhes e as fotografias?</summary><p>Role para acompanhar o vídeo pelos pontos do produto ou selecione um número na navegação. Toque em uma fotografia para ampliá-la.</p></details>
-      <details><summary>O que confirmar antes da compra?</summary><p>Consulte a MOV sobre a versão, a bateria, os acessórios incluídos, a garantia e as condições de compra da unidade.</p></details>
+      <details><summary>O que confirmar antes da compra?</summary><p>Consulte a Muvi-E sobre a versão, a bateria, os acessórios incluídos, a garantia e as condições de compra da unidade.</p></details>
     </div></section>
-    <section class="product-final" aria-labelledby="product-final-title"><picture class="product-final-media" aria-hidden="true"><source media="(max-width: 600px)" srcset="/images/hero/mov-scooter-cidade-mobile-v1-768.webp" /><img src="/images/hero/mov-scooter-cidade-ultrawide-v1-1920.webp" srcset="/images/hero/mov-scooter-cidade-ultrawide-v1-1280.webp 1280w, /images/hero/mov-scooter-cidade-ultrawide-v1-1920.webp 1920w, /images/hero/mov-scooter-cidade-ultrawide-v1-2089.webp 2089w" sizes="100vw" width="2089" height="753" alt="" loading="lazy" decoding="async" /></picture><div class="container"><p class="eyebrow">Seu próximo caminho</p><h2 id="product-final-title">Conhecer é o começo.<br />O próximo passo é seu.</h2><p>Converse com a MOV sobre a San Yang N7, confira a configuração disponível e descubra se ela combina com os seus trajetos.</p><Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'}>Quero conhecer a N7 <span aria-hidden="true">↗</span></Button><a class="back-link" href="/catalogo/">Voltar ao catálogo →</a></div></section>
+    <section class="product-final" aria-labelledby="product-final-title"><picture class="product-final-media" aria-hidden="true"><source media="(max-width: 600px)" srcset="/images/hero/muvie-scooter-palhoca-mobile-768.webp" /><img src="/images/hero/muvie-scooter-palhoca-1920.webp" srcset="/images/hero/muvie-scooter-palhoca-1280.webp 1280w, /images/hero/muvie-scooter-palhoca-1920.webp 1920w" sizes="100vw" width="1920" height="820" alt="" loading="lazy" decoding="async" /></picture><div class="container"><p class="eyebrow">Seu próximo caminho</p><h2 id="product-final-title">Conhecer é o começo.<br />O próximo passo é seu.</h2><p>Converse com a Muvi-E sobre a San Yang N7, confira a configuração disponível e descubra se ela combina com os seus trajetos.</p><Button href={site.whatsapp} dialog={site.whatsapp ? undefined : 'contato'}>Quero conhecer a N7 <span aria-hidden="true">↗</span></Button><a class="back-link" href="/catalogo/">Voltar ao catálogo →</a></div></section>
   </main>
   <dialog class="photo-lightbox" aria-label="Fotografia ampliada"><button type="button" aria-label="Fechar fotografia">Fechar ×</button><img alt="" /></dialog><Footer /><Dialogs />
 </BaseLayout>

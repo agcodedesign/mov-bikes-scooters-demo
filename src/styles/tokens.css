@@ -1,28 +1,22 @@
 :root {
-  --color-bg: #f7f7f4;
-  --color-surface: #fff;
+  color-scheme: light;
+  --color-bg: #f4f3ee;
+  --color-surface: #fffefa;
   --color-gray: #e7e7e7;
-  --color-ink: #17221d;
-  --color-muted: #424a44;
-  --color-accent: #ffa300;
-  --color-accent-hover: #ee9800;
-  --color-eyebrow: #955900;
-  --color-focus: #1558c0;
-  --radius-card: 22px;
+  --color-ink: #11110e;
+  --color-muted: #56564f;
+  --color-accent: #ffdc00;
+  --color-accent-hover: #f0ce00;
+  --color-eyebrow: #766500;
+  --color-focus: #075dce;
+  --color-dark: #090a08;
+  --color-dark-surface: #171814;
+  --radius-card: 24px;
   --radius-control: 999px;
-  --gutter: clamp(40px, 5vw, 96px);
   --content-width: 1600px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-section: 80px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --space-section: clamp(64px, 8vw, 120px);
 }
-@media (min-width: 1100px) {
-  :root { --gutter: 40px; }
-}
-@media (max-width: 600px) {
-  :root { --gutter: 20px; --space-section: 64px; }
-}
+
+@media (min-width: 1100px) { :root { --gutter: 40px; } }
+@media (max-width: 600px) { :root { --gutter: 20px; --space-section: 68px; } }
